@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USC Product Challenge</title>
+<meta name="description" content="Spot the need. Build with AI. Adapt when the game changes. A product challenge from the Lloyd Greif Center at USC Marshall, February 22 to March 11, 2027.">
+<meta property="og:title" content="USC Product Challenge · Spring 2027">
+<meta property="og:description" content="Spot the need. Build with AI. Adapt when the game changes. February 22 to March 11, 2027.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050505; --white:#fff; --cardinal:#990000; --gold:#FFC72C;
+    --ink:#111; --ink-2:#555; --line:#e7e2dc; --paper:#faf8f5;
+    --serif:"Instrument Serif", Georgia, serif; --sans:"Inter", system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--black); color:var(--white); font:400 1rem/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+
+  /* ---------- splash ---------- */
+  .splash{ position:relative; min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr auto; overflow:hidden; }
+  .splash__bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 50%; z-index:0;
+               animation:breathe 14s ease-in-out infinite alternate; }
+  .splash::after{ content:""; position:absolute; inset:0; z-index:1;
+                  background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,.85) 100%); }
+  .splash > *:not(.splash__bg){ position:relative; z-index:2; }
+  @keyframes breathe{ from{ transform:scale(1.02); } to{ transform:scale(1.08); } }
+
+  .top{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:clamp(18px,3vw,36px) clamp(16px,4vw,56px); }
+  .brands{ display:flex; align-items:center; gap:clamp(14px,2vw,26px); }
+  .brands img{ height:clamp(30px,3.4vw,46px); width:auto; filter:brightness(0) invert(1); opacity:.95; }
+  .brands .divider{ width:1px; height:clamp(30px,3.4vw,46px); background:rgba(255,255,255,.35); }
+  .top__link{ font:500 .8125rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; text-decoration:none; background:none; border:0; color:var(--white); cursor:pointer; padding:.5rem 0; border-bottom:1px solid rgba(255,255,255,.5); }
+  .top__link:hover{ border-color:var(--white); }
+
+  .hero{ align-self:end; padding:0 clamp(16px,4vw,56px) clamp(28px,5vw,64px); }
+  .kicker{ font:500 .8125rem/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.8); margin:0 0 1.25rem; }
+  .kicker b{ color:var(--gold); font-weight:600; }
+  h1{ font:400 clamp(4rem,13vw,12.5rem)/.86 var(--serif); letter-spacing:-.025em; margin:0; }
+  h1 em{ font-style:italic; }
+  .tagline{ font:400 clamp(1.15rem,2.2vw,1.6rem)/1.3 var(--serif); font-style:italic; color:rgba(255,255,255,.85); margin:1.5rem 0 0; }
+  .row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem 2rem; margin-top:clamp(1.75rem,3.5vw,2.75rem); padding-top:clamp(1.25rem,2.5vw,1.75rem); border-top:1px solid rgba(255,255,255,.25); }
+  .dates{ font:500 .875rem/1.4 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+  .actions{ display:flex; flex-wrap:wrap; gap:.75rem; }
+  .btn{ display:inline-flex; align-items:center; gap:.6rem; padding:1rem 1.6rem; border-radius:999px; font:600 .9375rem/1 var(--sans); text-decoration:none; cursor:pointer; border:1px solid transparent; transition:background .2s, color .2s, transform .2s; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn--light{ background:var(--white); color:var(--black); }
+  .btn--light:hover{ background:var(--gold); }
+  .btn--line{ background:transparent; color:var(--white); border-color:rgba(255,255,255,.6); }
+  .btn--line:hover{ background:rgba(255,255,255,.12); border-color:var(--white); }
+  .btn--dark{ background:var(--black); color:var(--white); }
+  .btn--dark:hover{ background:var(--cardinal); }
+
+  /* ---------- details panel ---------- */
+  dialog.details{ border:0; padding:0; margin:0 0 0 auto; height:100vh; height:100dvh; max-height:none; width:min(760px,100vw); max-width:100vw;
+                  background:var(--paper); color:var(--ink); overflow-y:auto; }
+  dialog.details::backdrop{ background:rgba(0,0,0,.55); backdrop-filter:blur(4px); }
+  dialog.details[open]{ animation:slide .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes slide{ from{ transform:translateX(40px); opacity:0; } to{ transform:none; opacity:1; } }
+  .d__close{ position:sticky; top:0; height:0; display:flex; justify-content:flex-end; padding:0 18px; z-index:2; }
+  .d__close button{ margin-top:18px; }
+  .d__close button{ font:500 .75rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; background:var(--paper); border:1px solid var(--ink); border-radius:999px; padding:.65rem 1rem; cursor:pointer; color:var(--ink); }
+  .d__close button:hover{ background:var(--ink); color:var(--paper); }
+  .d__img{ width:100%; aspect-ratio:16/8; object-fit:cover; }
+  .d__body{ padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px) clamp(40px,6vw,72px); }
+  .d__eyebrow{ font:600 .75rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--cardinal); margin:0 0 1rem; }
+  .d__body h2{ font:400 clamp(2.5rem,6vw,3.75rem)/.95 var(--serif); letter-spacing:-.02em; margin:0; }
+  .d__body h2 em{ font-style:italic; }
+  .d__lead{ font:400 1.35rem/1.4 var(--serif); margin:1.25rem 0 0; color:#2a2a2a; }
+  .d__body h3{ font:600 .75rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); margin:clamp(2.5rem,5vw,3.5rem) 0 1.25rem; padding-top:1.25rem; border-top:1px solid var(--line); }
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .steps b{ display:block; font:400 1.6rem/1.1 var(--serif); margin-bottom:.4rem; }
+  .steps span{ color:var(--ink-2); font-size:.9375rem; }
+  .steps .twist b{ font-style:italic; color:var(--cardinal); }
+  .dl{ display:grid; grid-template-columns:9rem 1fr; gap:.9rem 1.5rem; margin:0; }
+  .dl dt{ font:400 1.25rem/1.2 var(--serif); }
+  .dl dd{ margin:0; color:var(--ink-2); }
+  .tags{ display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:0; list-style:none; }
+  .tags li{ border:1px solid var(--ink); border-radius:999px; padding:.5rem .95rem; font-size:.875rem; }
+  .d__cta{ margin-top:clamp(2.5rem,5vw,3.5rem); background:var(--black); color:var(--white); padding:clamp(28px,4vw,40px); }
+  .d__cta p{ font:400 1.6rem/1.2 var(--serif); margin:0 0 1.5rem; }
+  .d__cta .btn--light{ background:var(--white); }
+  .credits{ display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem 2rem; margin-top:2.5rem; }
+  .credits img{ height:44px; width:auto; }
+  .credits small{ display:block; width:100%; color:var(--ink-2); font-size:.8125rem; }
+
+  @media (max-width:640px){
+    .top__link{ display:none; }
+    .row{ flex-direction:column; align-items:flex-start; }
+    .steps{ grid-template-columns:1fr; }
+    .dl{ grid-template-columns:1fr; gap:.2rem; }
+    .dl dd{ margin-bottom:.9rem; }
+    .splash__bg{ object-position:62% 40%; }
+  }
+  @media (prefers-reduced-motion:reduce){ .splash__bg, dialog.details[open]{ animation:none; } .btn:hover{ transform:none; } }
+</style>
+</head>
+<body>
+
+<main class="splash">
+  <img class="splash__bg" src="assets/img/hero.jpg" alt="" width="2400" height="1699">
+
+  <header class="top">
+    <div class="brands">
+      <img src="assets/img/usc-marshall-logo.png" alt="USC Marshall School of Business" width="583" height="176">
+      <span class="divider" aria-hidden="true"></span>
+      <img src="assets/img/greif-center-logo.png" alt="Lloyd Greif Center for Entrepreneurial Studies" width="976" height="264">
+    </div>
+    <button class="top__link js-open" type="button">Details</button>
+  </header>
+
+  <div></div>
+
+  <section class="hero">
+    <p class="kicker">Spring 2027 &nbsp;·&nbsp; <b>Inaugural</b></p>
+    <h1>USC Product<br><em>Challenge</em></h1>
+    <p class="tagline">Spot the need. Build with AI. Adapt when the game changes.</p>
+    <div class="row">
+      <div class="dates">February 22 &mdash; March 11, 2027</div>
+      <div class="actions">
+        <button class="btn btn--light js-open" type="button">The details</button>
+        <a class="btn btn--line js-contact" href="#">Get involved &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="details" id="details" aria-labelledby="d-title">
+  <div class="d__close"><button type="button" class="js-close">Close</button></div>
+  <img class="d__img" src="assets/img/table.jpg" alt="A team working together around a table of laptops" width="1600" height="1067" loading="lazy">
+  <div class="d__body">
+    <p class="d__eyebrow">The challenge</p>
+    <h2 id="d-title">Two and a half weeks.<br><em>One real product problem.</em></h2>
+    <p class="d__lead">USC student teams step into the seat of a product team, use AI tools to research,
+      decide, and build, then adapt when the scenario changes midway, as it does in real product work.</p>
+
+    <h3>How it works</h3>
+    <div class="steps">
+      <div><b>Spot the need</b><span>Research users and define the problem worth solving.</span></div>
+      <div><b>Build with AI</b><span>Prioritize, build, and show results with AI tools.</span></div>
+      <div class="twist"><b>Adapt</b><span>Around March 1&ndash;3, the game changes. Teams adjust.</span></div>
+    </div>
+
+    <h3>Key dates</h3>
+    <dl class="dl">
+      <dt>Feb 22</dt><dd>Kickoff. A panel of product executives from top tech companies. Challenge released.</dd>
+      <dt>Mar 1&ndash;3</dt><dd>The twist. The scenario or constraints change.</dd>
+      <dt>Mar 11</dt><dd>Finals. Presentations, judging, and awards.</dd>
+    </dl>
+
+    <h3>Where industry partners come in</h3>
+    <dl class="dl">
+      <dt>Speak</dt><dd>Join the kickoff panel on February 22.</dd>
+      <dt>Mentor</dt><dd>Pressure-test a team's thinking during the sprint.</dd>
+      <dt>Judge</dt><dd>Score the finals on March 11 and help pick the winners.</dd>
+    </dl>
+
+    <h3>What judges look for</h3>
+    <ul class="tags">
+      <li>User insight</li><li>Product decisions</li><li>Smart use of AI</li><li>Handling the twist</li><li>Results</li>
+    </ul>
+
+    <h3>Who's behind it</h3>
+    <dl class="dl">
+      <dt>Designed by</dt><dd>Aigerim Shorman, Meta: the real-world product prompt and gamified scoring.</dd>
+      <dt>Hosted by</dt><dd>The Lloyd Greif Center for Entrepreneurial Studies at USC Marshall.</dd>
+      <dt>Open to</dt><dd>USC students from every school and major, in interdisciplinary teams.</dd>
+    </dl>
+
+    <div class="d__cta">
+      <p>Help build the next generation of product leaders.</p>
+      <a class="btn btn--light js-contact" href="#">Get involved &rarr;</a>
+    </div>
+
+    <div class="credits">
+      <img src="assets/img/usc-marshall-logo.png" alt="USC Marshall School of Business" width="583" height="176">
+      <img src="assets/img/greif-center-logo.png" alt="Lloyd Greif Center for Entrepreneurial Studies" width="976" height="264">
+      <small>&copy; 2027 Lloyd Greif Center for Entrepreneurial Studies, USC Marshall School of Business</small>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Every "Get involved" button emails this address. Set it once here.
+  var CONTACT = "dwadhwani@marshall.usc.edu";
+  var mail = CONTACT
+    ? "mailto:" + CONTACT + "?subject=" + encodeURIComponent("USC Product Challenge: I'd like to get involved")
+    : "#details";
+  document.querySelectorAll(".js-contact").forEach(function (a) { a.href = mail; });
+
+  var d = document.getElementById("details");
+  function openDetails(){ if (!d.open) d.showModal(); if (location.hash !== "#details") history.replaceState(null, "", "#details"); }
+  function closeDetails(){ d.close(); }
+  d.addEventListener("close", function(){ if (location.hash === "#details") history.replaceState(null, "", location.pathname); });
+  document.querySelectorAll(".js-open").forEach(function (b) { b.addEventListener("click", openDetails); });
+  document.querySelectorAll(".js-close").forEach(function (b) { b.addEventListener("click", closeDetails); });
+  d.addEventListener("click", function (e) { if (e.target === d) closeDetails(); });  // click the backdrop
+  if (location.hash === "#details") openDetails();   // shareable link straight to the details
+  if (!CONTACT) document.querySelectorAll(".js-contact").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openDetails(); });
+  });
+</script>
+</body>
+</html>
